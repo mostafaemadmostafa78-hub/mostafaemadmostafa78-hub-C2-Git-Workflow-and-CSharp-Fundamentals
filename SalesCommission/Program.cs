@@ -36,12 +36,16 @@ if (isValid)
 {
     // ========== CALCULATIONS ==========
 
+    // ========== CALCULATIONS ==========
+
     decimal netSales = grossSales - returnedProducts;
+
     decimal targetAchievement = (netSales / monthlyTarget) * 100;
+
     decimal commissionRate;
-    decimal performanceBonus = 0m;
     string performanceStatus;
 
+// Performance Status
     if (targetAchievement >= 150)
     {
         performanceStatus = "Outstanding";
@@ -59,10 +63,7 @@ if (isValid)
         performanceStatus = "Needs Improvement";
     }
 
-    if (targetAchievement >= 150 && returnRate <= 5)
-    {
-        performanceBonus = 2000m;
-    }
+// Commission Rate
     if (targetAchievement < 50)
     {
         commissionRate = 0m;
@@ -81,10 +82,13 @@ if (isValid)
     }
 
     decimal originalCommission = netSales * commissionRate;
+
+// Return Rate
     decimal returnRate = grossSales == 0
         ? 0m
         : (returnedProducts / grossSales) * 100;
 
+// Commission Deduction
     decimal commissionDeduction = 0m;
 
     if (returnRate > 10)
@@ -93,6 +97,8 @@ if (isValid)
     }
 
     decimal finalCommission = originalCommission - commissionDeduction;
+
+// Performance Bonus
     decimal performanceBonus = 0m;
 
     if (targetAchievement >= 150 && returnRate <= 5)
@@ -100,16 +106,13 @@ if (isValid)
         performanceBonus = 2000m;
     }
 
+// Final Compensation
     decimal finalCompensation =
         basicSalary + finalCommission + performanceBonus;
     // ========== REPORT ==========
 
     Console.WriteLine("==================================================");
-    Console.WriteLine("          MONTHLY COMPENSATION REPORT");
-
-
-    Console.WriteLine("==================================================");
-    Console.WriteLine("                 SALES REPORT");
+    Console.WriteLine("       MONTHLY SALES COMPENSATION REPORT");
     Console.WriteLine("==================================================");
     Console.WriteLine($"Employee Name                 : {employeeName}");
     Console.WriteLine($"Basic Salary                  : {basicSalary:N2} EGP");
