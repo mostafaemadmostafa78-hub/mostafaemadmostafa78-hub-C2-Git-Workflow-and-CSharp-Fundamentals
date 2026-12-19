@@ -36,7 +36,8 @@ if (isValid)
 {
     // ========== CALCULATIONS ==========
 
-    // ========== CALCULATIONS ==========
+
+    
 
     decimal netSales = grossSales - returnedProducts;
 
