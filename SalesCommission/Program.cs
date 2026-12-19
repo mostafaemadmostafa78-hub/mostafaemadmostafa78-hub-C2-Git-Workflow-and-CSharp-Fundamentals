@@ -102,10 +102,9 @@ if (isValid)
 // Performance Bonus
     decimal performanceBonus = 0m;
 
-    
     if (targetAchievement >= 150 && returnRate <= 5)
     {
-        performanceBonus = 3000m;
+        performanceBonus = 2000m;
     }
 
 // Final Compensation
