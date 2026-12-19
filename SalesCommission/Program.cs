@@ -88,6 +88,8 @@ if (isValid)
 
     Console.WriteLine("==================================================");
     Console.WriteLine("          MONTHLY COMPENSATION REPORT");
+
+
     Console.WriteLine("==================================================");
     Console.WriteLine("                 SALES REPORT");
     Console.WriteLine("==================================================");
